@@ -309,6 +309,12 @@ function heroKuwait(x: number, y: number, w: number): void {
   // distant dunes
   poly([[x, y + 84], [x + 60, y + 66], [x + 130, y + 84]], [228, 196, 128]);
   poly([[x + w - 140, y + 84], [x + w - 70, y + 64], [x + w, y + 84]], [228, 196, 128]);
+  poly([[x + 140, y + 84], [x + 190, y + 72], [x + 240, y + 84]], [228, 196, 128]);
+  // rocks and bushes fill the empty sand
+  circle(x + 60, y + 118, 3, [150, 140, 125]);
+  rect(x + 286, y + 120, 9, 4, [150, 140, 125]);
+  circle(x + 40, y + 116, 4, [120, 150, 80]); circle(x + 47, y + 118, 3, [120, 150, 80]);
+  circle(x + 316, y + 120, 4, [120, 150, 80]);
   // radar tower left: mast + big dish
   rect(x + 34, y + 44, 8, 42, [90, 96, 100]);
   circle(x + 38, y + 38, 20, [245, 245, 245]);
@@ -319,28 +325,46 @@ function heroKuwait(x: number, y: number, w: number): void {
   rect(x + 84, y + 62, 6, 24, [90, 96, 100]);
   circle(x + 87, y + 58, 12, [245, 245, 245]);
   ring(x + 87, y + 58, 12, 2, [120, 120, 120]);
-  // watchtower right
-  rect(x + w - 58, y + 56, 26, 28, [160, 130, 90]);
-  tri(x + w - 62, y + 56, x + w - 28, y + 56, x + w - 45, y + 42, [140, 110, 70]);
-  rect(x + w - 52, y + 62, 14, 8, [90, 160, 210]);
-  // drones in the bright sky (small dark quadcopters)
+  // Kuwait Towers, right edge: main tower with two spheres + shorter tower
+  rect(x + w - 50, y + 40, 5, 44, [120, 140, 160]);
+  circle(x + w - 47, y + 56, 10, [40, 120, 170]);
+  ring(x + w - 47, y + 56, 10, 1, [255, 255, 255]);
+  circle(x + w - 47, y + 42, 6, [40, 120, 170]);
+  line(x + w - 47, y + 36, x + w - 47, y + 40, [120, 140, 160]);
+  rect(x + w - 28, y + 56, 4, 28, [120, 140, 160]);
+  circle(x + w - 26, y + 62, 7, [40, 120, 170]);
+  // thick smoke column rising from the blast
+  circle(x + 150, y + 80, 13, [150, 150, 150]);
+  circle(x + 142, y + 64, 15, [170, 170, 170]);
+  circle(x + 154, y + 48, 12, [190, 190, 190]);
+  circle(x + 146, y + 34, 9, [205, 205, 205]);
+  // big explosion: fireball, flame tongues, flying debris
+  circle(x + 150, y + 94, 14, [240, 110, 30]);
+  circle(x + 158, y + 96, 11, [240, 140, 40]);
+  circle(x + 146, y + 98, 9, [255, 196, 66]);
+  tri(x + 138, y + 96, x + 150, y + 96, x + 144, y + 74, [255, 180, 40]);
+  tri(x + 152, y + 96, x + 164, y + 96, x + 160, y + 78, [255, 200, 80]);
+  rect(x + 126, y + 76, 4, 3, DARK); rect(x + 174, y + 70, 4, 3, DARK);
+  rect(x + 138, y + 66, 3, 3, [90, 60, 40]); rect(x + 168, y + 82, 3, 3, DARK);
+  // big drones in the bright sky (quadcopters ~2.5x the old size, with motion trails)
   const drone = (dx: number, dy: number) => {
-    rect(dx - 5, dy - 2, 10, 4, DARK);
-    rect(dx - 8, dy - 4, 5, 2, DARK); rect(dx + 3, dy - 4, 5, 2, DARK);
-    rect(dx - 8, dy + 3, 5, 2, DARK); rect(dx + 3, dy + 3, 5, 2, DARK);
+    hline(dx - 36, dx - 16, dy, [200, 210, 220]);
+    hline(dx - 28, dx - 16, dy + 7, [215, 225, 232]);
+    rect(dx - 13, dy - 4, 26, 8, DARK);
+    rect(dx - 18, dy - 8, 14, 3, DARK); rect(dx + 4, dy - 8, 14, 3, DARK);
+    rect(dx - 18, dy + 5, 14, 3, DARK); rect(dx + 4, dy + 5, 14, 3, DARK);
+    circle(dx, dy + 7, 3, [40, 40, 40]);
   };
-  drone(x + 150, y + 26); drone(x + 196, y + 44); drone(x + 240, y + 20);
-  // smoke column rising from the station (grey puffs, bright daylight)
-  circle(x + 150, y + 96, 10, [150, 150, 150]);
-  circle(x + 158, y + 82, 13, [170, 170, 170]);
-  circle(x + 150, y + 64, 11, [190, 190, 190]);
-  circle(x + 142, y + 50, 8, [205, 205, 205]);
-  // orange flame base
-  tri(x + 138, y + 104, x + 162, y + 104, x + 150, y + 88, [240, 120, 30]);
-  tri(x + 144, y + 104, x + 158, y + 104, x + 151, y + 94, [255, 196, 66]);
-  // soldiers / technicians running
-  person(x + 210, y + 96, 1, [60, 90, 60], [210, 170, 130], [60, 60, 60]);
-  person(x + 232, y + 98, 1, [90, 60, 60], [190, 150, 115], [50, 50, 50]);
+  drone(x + 155, y + 26); drone(x + 215, y + 48); drone(x + 105, y + 16);
+  // technicians: one pointing at the sky, the rest watching; hard hats on two
+  person(x + 118, y + 98, 1, [60, 90, 60], [210, 170, 130], [60, 60, 60]);
+  circle(x + 118, y + 93, 5, [240, 200, 40]);
+  person(x + 192, y + 96, 1, [60, 90, 60], [210, 170, 130], [60, 60, 60]);
+  line(x + 186, y + 103, x + 176, y + 88, [60, 90, 60]);
+  person(x + 210, y + 97, 1, [90, 60, 60], [190, 150, 115], [50, 50, 50]);
+  person(x + 228, y + 96, 1, [40, 80, 140], [200, 160, 120], [50, 50, 50]);
+  circle(x + 228, y + 91, 5, [240, 200, 40]);
+  person(x + 248, y + 98, 1, [200, 120, 40], [210, 170, 130], [60, 60, 60]);
 }
 
 // ---------- HERO 3: Black Friday — bright crowded shopfront ----------
@@ -536,11 +560,11 @@ const PINS: [number, number, number, number, string][] = [
   [398, 48, 412, 36, "GAZA - STRIKES"],
   [462, 20, 438, 37, "KUWAIT - DRONE ATTACK"],
   [612, 44, 588, 31, "PYONGYANG - AID HALT"],
-  [496, 64, 494, 38, "NEW DELHI - TRADE DEAL"],
-  [572, 66, 550, 42, "HANOI - TRUMP TOWER"],
+  [488, 66, 494, 38, "NEW DELHI - TRADE DEAL"],
+  [574, 64, 550, 42, "HANOI - TRUMP TOWER"],
   [528, 56, 531, 43, "NAYPYIDAW - ICJ REFUSAL"],
-  [320, 62, 375, 58, "KINSHASA - EBOLA"],
-  [140, 62, 156, 43, "MEXICO CITY - LIGA MX"],
+  [350, 63, 375, 58, "KINSHASA - EBOLA"],
+  [147, 57, 156, 43, "MEXICO CITY - LIGA MX"],
   [664, 92, 682, 80, "WELLINGTON - NZ VOTE"],
 ];
 function drawMap(mx: number, my: number): void {
